@@ -12,8 +12,8 @@ const jwtsecret = process.env.JWT_SECRET;
 const port = process.env.port;
 
 if (!jwtsecret)
-  throw Error("jwtsecret is not defined in environment variables");
-if (!port) throw Error("port is not defined in environment variables");
+  throw new Error("jwtsecret is not defined in environment variables");
+if (!port) throw new Error("port is not defined in environment variables");
 
 const app = express();
 
