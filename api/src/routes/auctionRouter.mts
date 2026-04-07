@@ -2,7 +2,7 @@ import { Router } from "express";
 import {
   getAuctions,
   getSpecificAuction,
-} from "../controllers/auctionController.mts";
+} from "../controllers/auctionController.mjs";
 
 const router = Router();
 

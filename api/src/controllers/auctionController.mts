@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { Auction } from "../models/Auctions.mts";
+import { Auction } from "../models/Auctions.mjs";
 
 // GET - Get all auctions
 export const getAuctions = async (_req: Request, res: Response) => {
