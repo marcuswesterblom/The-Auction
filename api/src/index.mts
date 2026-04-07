@@ -8,7 +8,7 @@ dotenv.config();
 
 const jwtsecret = process.env.JWT_SECRET;
 
-if (!jwtsecret) throw Error("There is no jwtsecret in env file");
+if (!jwtsecret) throw Error("There is no jwtsecret in env file.");
 
 const app = express();
 

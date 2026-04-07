@@ -1,5 +1,7 @@
 import express from "express";
 import jwt from "jsonwebtoken";
+import { logIn } from "../controllers/loginController.mjs";
+import { convertDbToUserDTO } from "../models/Users.mjs";
 
 export const loginRouter = express.Router();
 
@@ -12,10 +14,10 @@ loginRouter.post("/", async (req, res) => {
     res.status(400).json({ message: "Can not log in without password." });
 
   try {
-    const userDTO = await loginUser({ email, password });
+    const user = await logIn(email, password);
 
-    if (userDTO) {
-      const token = jwt.sign(userDTO, "login");
+    if (user) {
+      const token = jwt.sign(convertDbToUserDTO(user), process.env.JWT_SECRET!);
 
       const expires = new Date();
       expires.setHours(expires.getHours() + 1);
