@@ -3,12 +3,17 @@ import { loginRouter } from "./routes/loginRoute.mjs";
 import cors from "cors";
 import cookieparser from "cookie-parser";
 import dotenv from "dotenv";
+import { registerRouter } from "./routes/registerRoute.mjs";
+import { connectDB } from "./db.mjs";
 
 dotenv.config();
 
 const jwtsecret = process.env.JWT_SECRET;
+const port = process.env.port;
 
-if (!jwtsecret) throw Error("There is no jwtsecret in env file.");
+if (!jwtsecret)
+  throw Error("jwtsecret is not defined in environment variables");
+if (!port) throw Error("port is not defined in environment variables");
 
 const app = express();
 
@@ -22,3 +27,8 @@ app.use(json());
 app.use(cookieparser());
 
 app.use("/login", loginRouter);
+app.use("/register", registerRouter);
+
+app.listen(port, async () => {
+  connectDB();
+});
