@@ -31,6 +31,11 @@ loginRouter.post("/", async (req, res) => {
     res.status(200).json({ message: "logged in user" });
   } catch (error) {
     console.error(error);
-    res.status(500).json(JSON.stringify(error));
+
+    if (error instanceof Error) {
+      res.status(400).json({ message: error.message });
+    } else {
+      res.status(500).json({ message: "Internal error" });
+    }
   }
 });
