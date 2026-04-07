@@ -5,6 +5,11 @@ import { Auction } from "../models/Auctions.mjs";
 export const getAuctions = async (_req: Request, res: Response) => {
   try {
     const auctions = await Auction.find();
+
+    if (!auctions) {
+      throw new Error("Couldn't get auctions");
+    }
+
     res.json(auctions);
   } catch (error) {
     console.error(error);
@@ -19,9 +24,11 @@ export const getSpecificAuction = async (req: Request, res: Response) => {
     const auction = await Auction.findById(auctionId);
 
     if (!auction) {
-      return res
+      /* return res
         .status(404)
-        .json({ message: "An auction with that id doesn't exist" });
+        .json({ message: "An auction with that id doesn't exist" }); */
+
+      throw new Error("An auction with that id doesn't exist");
     }
 
     res.json(auction);
@@ -58,6 +65,21 @@ export const createAuction = async (req: Request, res: Response) => {
     });
 
     res.status(201).json(createdAuction);
+  } catch (error) {
+    console.error(500);
+    res.status(500).json({ message: "Something went wrong " });
+  }
+};
+
+// DELETE - Remove auction when finished
+export const deleteAuction = async (req: Request, res: Response) => {
+  try {
+    const auctionId = req.params.id;
+    const auctionToRemove = Auction.findById(auctionId);
+
+    if (!auctionToRemove) {
+      throw new Error("An auction with that id doesn't exist");
+    }
   } catch (error) {
     console.error(500);
     res.status(500).json({ message: "Something went wrong " });
