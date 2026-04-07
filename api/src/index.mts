@@ -2,6 +2,13 @@ import express, { json } from "express";
 import { loginRouter } from "./routes/loginRoute.mjs";
 import cors from "cors";
 import cookieparser from "cookie-parser";
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const jwtsecret = process.env.JWT_SECRET;
+
+if (!jwtsecret) throw Error("There is no jwtsecret in env file");
 
 const app = express();
 
