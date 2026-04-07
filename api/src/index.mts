@@ -9,7 +9,7 @@ import { connectDB } from "./db.mjs";
 dotenv.config();
 
 const jwtsecret = process.env.JWT_SECRET;
-const port = process.env.port;
+const port = process.env.PORT;
 
 if (!jwtsecret)
   throw new Error("jwtsecret is not defined in environment variables");
