@@ -29,6 +29,7 @@ app.use(cookieparser());
 app.use("/login", loginRouter);
 app.use("/register", registerRouter);
 
+//Bara för att kolla om det funkar att registrera och logga in användare
 app.listen(port, async () => {
   connectDB();
 });
