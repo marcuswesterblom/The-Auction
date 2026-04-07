@@ -33,14 +33,35 @@ export const getSpecificAuction = async (req: Request, res: Response) => {
 
 // POST - Create an auction
 export const createAuction = async (req: Request, res: Response) => {
-  // Get title, image, description, start price and endtime
-  const { title, image, description, startingPrice, endTime } = req.body;
+  try {
+    // Get title, image, description, start price and endtime
+    const { title, image, description, startingPrice, endTime } = req.body;
+    // Get seller - wait until login has been handled
 
-  // Get seller
+    // Validation for if the fields exist
+    if (!title || !image || !description || !startingPrice || !endTime) {
+      return res
+        .status(400)
+        .json({ message: "Please fill in all required fields" });
+    }
+    // Set current price to start price
+    const currentPrice = startingPrice;
 
-  // Set current price to start price
+    // Save to database
+    const createdAuction = await Auction.create({
+      title,
+      image,
+      description,
+      startingPrice,
+      currentPrice,
+      endTime,
+    });
 
-  // Save to database
+    res.status(201).json(createdAuction);
+  } catch (error) {
+    console.error(500);
+    res.status(500).json({ message: "Something went wrong " });
+  }
 };
 
 // POST - Place a bid
