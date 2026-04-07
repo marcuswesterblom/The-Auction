@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 import { Auction } from "../models/Auctions.mjs";
 
 // GET - Get all auctions
