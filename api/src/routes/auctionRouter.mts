@@ -3,7 +3,6 @@ import {
   createAuction,
   getAuctions,
   getSpecificAuction,
-  placeBidOnAuction,
 } from "../controllers/auctionController.mjs";
 
 const router = Router();
@@ -14,7 +13,5 @@ router.get("/auctions", getAuctions);
 router.get("/auctions/:id", getSpecificAuction);
 // POST - Create auction
 router.post("/auctions", createAuction);
-// POST - Place bid
-router.post("/auctions/:id", placeBidOnAuction);
 
 export default router;

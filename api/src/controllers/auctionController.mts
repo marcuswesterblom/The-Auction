@@ -63,6 +63,3 @@ export const createAuction = async (req: Request, res: Response) => {
     res.status(500).json({ message: "Something went wrong " });
   }
 };
-
-// POST - Place a bid
-export const placeBidOnAuction = async (req: Request, res: Response) => {};
