@@ -5,6 +5,8 @@ import cookieparser from "cookie-parser";
 import dotenv from "dotenv";
 import { registerRouter } from "./routes/registerRoute.mjs";
 import { connectDB } from "./db.mjs";
+import { createServer } from "node:http";
+import { Server } from "socket.io";
 
 dotenv.config();
 
@@ -27,15 +29,12 @@ app.use(json());
 app.use(cookieparser());
 
 app.use("/login", loginRouter);
-import { createServer } from "node:http";
-import { Server } from "socket.io";
-import { connectDB } from "./db.mjs";
+app.use("/register", registerRouter);
 
 connectDB();
 
 const server = createServer(app);
 const io = new Server(server, { cors: { origin: "*" } });
-app.use("/register", registerRouter);
 
 //Bara för att kolla om det funkar att registrera och logga in användare
 app.listen(port, async () => {
