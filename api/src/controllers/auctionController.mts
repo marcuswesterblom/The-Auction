@@ -32,7 +32,16 @@ export const getSpecificAuction = async (req: Request, res: Response) => {
 };
 
 // POST - Create an auction
-const createAuction = async (req: Request, res: Response) => {};
+export const createAuction = async (req: Request, res: Response) => {
+  // Get title, image, description, start price and endtime
+  const { title, image, description, startingPrice, endTime } = req.body;
+
+  // Get seller
+
+  // Set current price to start price
+
+  // Save to database
+};
 
 // POST - Place a bid
-const placeBidOnAuction = async (req: Request, res: Response) => {};
+export const placeBidOnAuction = async (req: Request, res: Response) => {};
