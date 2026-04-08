@@ -20,6 +20,8 @@ const auctionSchema = new Schema(
         time: { type: Date, default: Date.now },
       },
     ],
+    winner: { type: Schema.Types.ObjectId, ref: "User" },
+    isActive: { type: Boolean, required: true, default: true },
   },
   { timestamps: true },
 );
