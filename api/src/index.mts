@@ -34,12 +34,7 @@ app.use(cookieparser());
 
 app.use("/login", loginRouter);
 app.use("/register", registerRouter);
-<<<<<<< HEAD
 app.use("/auctions", auctionRouter);
-=======
-
->>>>>>> feature-auction-sockets
-
 
 //Bara för att kolla om det funkar att registrera och logga in användare
 app.listen(port, async () => {
