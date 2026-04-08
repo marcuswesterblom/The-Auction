@@ -7,7 +7,7 @@ import { registerRouter } from "./routes/registerRoute.mjs";
 import { connectDB } from "./db.mjs";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
-import auctionRouter from "./routes/auctionRouter.mjs";
+import auctionRouter from "./routes/auctionRoute.mjs";
 
 dotenv.config();
 
