@@ -6,15 +6,15 @@ import {
   getAuctions,
 } from "../controllers/auctionController.mjs";
 
-const router = Router();
+const auctionRouter = Router();
 
 // GET - All auctions
-router.get("/auctions", getAuctions);
+auctionRouter.get("/auctions", getAuctions);
 // GET - One auction
-router.get("/auctions/:id", getAuctionById);
+auctionRouter.get("/auctions/:id", getAuctionById);
 // POST - Create auction
-router.post("/auctions", createAuction);
+auctionRouter.post("/auctions", createAuction);
 // DELETE - Delete auction
-router.delete("/auctions/:id", deleteAuction);
+auctionRouter.delete("/auctions/:id", deleteAuction);
 
-export default router;
+export default auctionRouter;

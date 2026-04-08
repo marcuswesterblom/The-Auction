@@ -7,6 +7,7 @@ import { registerRouter } from "./routes/registerRoute.mjs";
 import { connectDB } from "./db.mjs";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
+import auctionRouter from "./routes/auctionRouter.mjs";
 
 dotenv.config();
 
@@ -30,8 +31,7 @@ app.use(cookieparser());
 
 app.use("/login", loginRouter);
 app.use("/register", registerRouter);
-
-connectDB();
+app.use("/auctions", auctionRouter);
 
 const server = createServer(app);
 const io = new Server(server, { cors: { origin: "*" } });
