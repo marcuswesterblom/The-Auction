@@ -63,7 +63,7 @@ export const createAuction = async (req: Request, res: Response) => {
 
     res.status(201).json(createdAuction);
   } catch (error) {
-    console.error(500);
+    console.error(error);
     res.status(500).json({ message: "Something went wrong " });
   }
 };
@@ -79,7 +79,7 @@ export const deleteAuction = async (req: Request, res: Response) => {
 
     res.status(200).json({ message: "Auction deleted" });
   } catch (error) {
-    console.error(500);
+    console.error(error);
     res.status(500).json({ message: "Something went wrong " });
   }
 };
