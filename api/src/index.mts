@@ -8,6 +8,7 @@ import { connectDB } from "./db.mjs";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
 import auctionRouter from "./routes/auctionRoute.mjs";
+import { setupAuctionSocket } from "./sockets/auctionSocket.mjs";
 
 dotenv.config();
 
@@ -34,14 +35,14 @@ app.use(cookieparser());
 
 app.use("/login", loginRouter);
 app.use("/register", registerRouter);
-<<<<<<< HEAD
 app.use("/auctions", auctionRouter);
-=======
 
->>>>>>> feature-auction-sockets
-
+// Conncet Socket.IO
+setupAuctionSocket(io);
 
 //Bara för att kolla om det funkar att registrera och logga in användare
-app.listen(port, async () => {
-  connectDB();
+// Start server and connect to database
+server.listen(port, async () => {
+  await connectDB();
+  console.log(`Server is running on port ${port}`);
 });
