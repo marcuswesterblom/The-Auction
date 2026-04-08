@@ -1,5 +1,7 @@
 import type { Request, Response } from "express";
 import { Auction } from "../models/Auctions.mjs";
+import jwt from "jsonwebtoken";
+import type { UserDTO } from "../models/UserDTO.mjs";
 
 // GET - Get all auctions
 export const getAuctions = async (_req: Request, res: Response) => {
@@ -51,6 +53,19 @@ export const createAuction = async (req: Request, res: Response) => {
     // set current price to start price
     const currentPrice = startingPrice;
 
+    // get id of logged in user and set seller to user id
+    const token = req.cookies.login;
+
+    if (!token) {
+      return res.status(401).json({ message: "No logged in user was found" });
+    }
+
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET!,
+    ) as unknown as UserDTO;
+    const seller = decoded.id;
+
     // save to database
     const createdAuction = await Auction.create({
       title,
@@ -58,6 +73,7 @@ export const createAuction = async (req: Request, res: Response) => {
       description,
       startingPrice,
       currentPrice,
+      seller,
       endTime,
     });
 
