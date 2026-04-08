@@ -15,6 +15,6 @@ auctionRouter.get("/:id", getAuctionById);
 // POST - Create auction
 auctionRouter.post("/", createAuction);
 // DELETE - Delete auction
-auctionRouter.delete("/", deleteAuction);
+auctionRouter.delete("/:id", deleteAuction);
 
 export default auctionRouter;
