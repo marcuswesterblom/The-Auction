@@ -1,4 +1,9 @@
-import { model, Schema, type InferSchemaType } from "mongoose";
+import {
+  model,
+  Schema,
+  type HydratedDocument,
+  type InferSchemaType,
+} from "mongoose";
 import type { UserDTO } from "./UserDTO.mjs";
 
 const userSchema = new Schema(
@@ -14,6 +19,8 @@ export const User = model("User", userSchema);
 
 export type UserType = InferSchemaType<typeof userSchema>;
 
-export const convertDbToUserDTO = (user: UserType): UserDTO => {
-  return { username: user.username, email: user.email };
+export const convertDbToUserDTO = (
+  user: HydratedDocument<UserType>,
+): UserDTO => {
+  return { id: user.id, username: user.username, email: user.email };
 };
