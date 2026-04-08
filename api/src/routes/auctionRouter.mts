@@ -9,12 +9,12 @@ import {
 const auctionRouter = Router();
 
 // GET - All auctions
-auctionRouter.get("/auctions", getAuctions);
+auctionRouter.get("/", getAuctions);
 // GET - One auction
-auctionRouter.get("/auctions/:id", getAuctionById);
+auctionRouter.get("/:id", getAuctionById);
 // POST - Create auction
-auctionRouter.post("/auctions", createAuction);
+auctionRouter.post("/", createAuction);
 // DELETE - Delete auction
-auctionRouter.delete("/auctions/:id", deleteAuction);
+auctionRouter.delete("/", deleteAuction);
 
 export default auctionRouter;
