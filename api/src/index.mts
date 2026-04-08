@@ -19,6 +19,9 @@ if (!port) throw new Error("port is not defined in environment variables");
 
 const app = express();
 
+const server = createServer(app);
+const io = new Server(server, { cors: { origin: "*" } });
+
 app.use(
   cors({
     credentials: true,
@@ -31,10 +34,7 @@ app.use(cookieparser());
 app.use("/login", loginRouter);
 app.use("/register", registerRouter);
 
-connectDB();
 
-const server = createServer(app);
-const io = new Server(server, { cors: { origin: "*" } });
 
 //Bara för att kolla om det funkar att registrera och logga in användare
 app.listen(port, async () => {
