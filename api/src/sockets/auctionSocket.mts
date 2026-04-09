@@ -1,9 +1,10 @@
 import { Server } from "socket.io";
 import { Auction } from "../models/Auctions.mjs";
 import { endAuctionAndBroadcast } from "./auctionUtils.mjs";
+import type { AuctionSocket } from "../types/socket.js";
 
 export const setupAuctionSocket = (io: Server) => {
-    io.on("connection", (socket) => {
+    io.on("connection", (socket: AuctionSocket) => {
         console.log("A user connected:", socket.id);
 
         // Join auction room
@@ -19,7 +20,8 @@ export const setupAuctionSocket = (io: Server) => {
         });
         
         // Place bid
-        socket.on("placeBid", async({ auctionId, userId, amount }) => {
+        socket.on("placeBid", async({ auctionId, amount }: { auctionId: string, amount: number }) => {
+            const userId = socket.data.userId;
             const auction = await Auction.findById(auctionId);
             if (!auction) return;
 
