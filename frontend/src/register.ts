@@ -1,0 +1,56 @@
+import { renderLoginForm } from "./login";
+
+const registerForm = document.getElementById("registerFormContainer");
+const loginForm = document.getElementById("loginFormContainer");
+
+export const renderRegisterForm = () => {
+  if (!registerForm) {
+    return;
+  } else {
+    registerForm.innerHTML = "";
+    loginForm?.classList.add("hidden");
+    registerForm.classList.remove("hidden");
+  }
+
+  registerForm.innerHTML = `<div class="register-container">
+        <h2>Register</h2>
+        <form id="registerForm">
+            <label for="username">Username:</label>
+            <input type="text" id="registerUsername" class="register-input" required autocomplete="off" />
+
+            <label for="email">Email:</label>
+            <input type="email" id="registerEmail" required autocomplete="off" />
+
+            <label for="password">Password:</label>
+            <input type="password" id="registerPassword" class="register-input" required />
+
+            <button id="registerBtn" class="btn">Register user</button>
+        </form>
+    </div>`;
+};
+
+registerForm?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const username = (
+    document.getElementById("registerUsername") as HTMLInputElement
+  ).value;
+  const email = (document.getElementById("registerEmail") as HTMLInputElement)
+    .value;
+  const password = (
+    document.getElementById("registerPassword") as HTMLInputElement
+  ).value;
+
+  const response = await fetch("http://localhost:3000/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, email, password }),
+  });
+
+  if (response.ok) {
+    renderLoginForm();
+    location.href = "/";
+  } else {
+    console.error("something went wrong");
+  }
+});

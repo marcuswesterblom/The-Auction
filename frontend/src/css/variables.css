@@ -1,0 +1,28 @@
+:root {
+  /* colors */
+  --color-green: #4ff52d;
+  --color-green-opacity: rgba(79, 245, 45, 0.15);
+  --color-background: #0a0a0a;
+
+  /* font */
+  --fontfamily-mono: monospace;
+  --fontsize: 16px;
+
+  /* margins */
+  --margin-sm: 0.5rem;
+  --margin-md: 1rem;
+  --margin-lg: 1.5rem;
+  --margin-xlg: 3rem;
+  --margin-xxlg: 5rem;
+
+  /* paddings */
+  --padding-sm: 0.5rem;
+  --padding-md: 1rem;
+  --padding-lg: 1.5rem;
+  --padding-xlg: 3rem;
+  --padding-xxlg: 5rem;
+
+  /* breakpoints */
+  --tablet-breakpoint: 660px;
+  --desktop-breakpoint: 1200px;
+}
