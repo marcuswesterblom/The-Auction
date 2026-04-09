@@ -1,4 +1,13 @@
+import { renderLoginForm } from "./login";
 import { renderRegisterForm } from "./register";
-import "./style.css";
+import "./css/variables.css";
+import "./css/style.css";
+import "./css/loginRegisterForms.css";
 
-renderRegisterForm();
+document
+  .getElementById("showRegisterBtn")
+  ?.addEventListener("click", renderRegisterForm);
+
+document
+  .getElementById("showLoginBtn")
+  ?.addEventListener("click", renderLoginForm);
