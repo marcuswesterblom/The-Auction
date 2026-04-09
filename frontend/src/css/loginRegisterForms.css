@@ -1,0 +1,38 @@
+.hidden {
+  display: none;
+}
+
+.login-container,
+.register-container {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-green);
+}
+
+#loginForm,
+#registerForm {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--color-green);
+  background-color: var(--color-green-opacity);
+  padding: var(--padding-md) var(--padding-md) var(--padding-lg)
+    var(--padding-md);
+}
+
+input {
+  margin-bottom: var(--margin-md);
+  border: 2px solid var(--color-green);
+  background-color: var(--color-green-opacity);
+  height: 2rem;
+}
+
+input:focus {
+  outline: none;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  color: var(--color-green);
+  font-family: var(--fontfamily-mono);
+}
