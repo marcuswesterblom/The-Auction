@@ -9,10 +9,13 @@
   <body>
     <div id="app">
       <h1>Super Secret Auction</h1>
-      <button id="showLoginBtn" class="login-btn">log in</button>
-      <button id="showRegisterBtn" class="register-btn">Register</button>
+      <div class="btn-container">
+        <button type="button" id="showLoginBtn" class="btn">Log in</button>
+        <button type="button" id="showRegisterBtn" class="btn">Register</button>
+      </div>
 
-      <section id="formContainer" class="form-container"></section>
+      <section id="registerFormContainer" class="form-container"></section>
+      <section id="loginFormContainer" class="form-container"></section>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
