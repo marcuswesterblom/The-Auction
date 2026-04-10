@@ -23,7 +23,7 @@ if (!port) throw new Error("port is not defined in environment variables");
 const app = express();
 
 const server = createServer(app);
-const io = new Server(server, { cors: { origin: "*" } });
+const io = new Server(server, { cors: { origin: "http://localhost:5173", credentials: true } });
 
 app.use(
   cors({
