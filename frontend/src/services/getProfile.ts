@@ -4,5 +4,9 @@ export const getUserprofile = async () => {
     credentials: "include",
   });
 
+  if (!response.ok) {
+    throw new Error("Could not fetch user profile");
+  }
+
   return response.json();
 };
