@@ -1,4 +1,4 @@
-import { Socket } from "socket.io";
+/* import { Socket } from "socket.io";
 import jwt from "jsonwebtoken";
 import cookie from "cookie";
 
@@ -24,4 +24,4 @@ export const socketAuthMiddleware = (socket: Socket, next: (err?: Error) => void
     } catch (err) {
         return next(new Error("Authentication error: Invalid token"));
     }
-};
+}; */

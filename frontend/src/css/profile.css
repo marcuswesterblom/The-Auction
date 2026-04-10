@@ -1,0 +1,12 @@
+.links {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--margin-md);
+}
+
+.links a {
+  text-align: center;
+  text-decoration: none;
+}

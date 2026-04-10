@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auction page</title>
+  </head>
+  <body>
+    <div id="app">
+        <h1 id="auctionTitle"></h1>
+        <div id="auctionContainer">
+            <div class="img-container"></div>
+            <span id="break"></span>
+
+            <p>Ends in: <span id="endTime"></span></p>
+            <p>Current bid: <span id="currentBid"></span>kr</p>
+            <p>Start price: <span id="startPrice"></span>kr</p>
+
+            <p id="description"></p>
+
+            <div class="bid-container">
+                <input type="number" id="bidAmount" placeholder="Enter your bid" />
+                <button type="button" id="placeBidBtn" class="btn">Place Bid</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/pages/auction.ts"></script>
+  </body>
+</html>

@@ -4,20 +4,20 @@ import { endAuctionAndBroadcast } from "./auctionUtils.mjs";
 import type { AuctionSocket } from "../types/socket.js";
 
 export const setupAuctionSocket = (io: Server) => {
-  io.on("connection", (socket: AuctionSocket) => {
-    console.log("A user connected:", socket.id);
+    io.on("connection", (socket: AuctionSocket) => {
+        console.log("A user connected:", socket.id);
 
-    // Join auction room
-    socket.on("joinAuction", async (auctionId: string) => {
-      socket.join(auctionId);
+        // Join auction room
+        socket.on("joinAuction", async (auctionId: string) => {
+            socket.join(auctionId);
 
-      const auction = await Auction.findById(auctionId);
-      if (!auction) return;
+            const auction = await Auction.findById(auctionId);
+            if (!auction) return;
 
-      socket.emit("auctionData", auction);
+            socket.emit("auctionData", auction);
 
-      console.log(`User ${socket.id} joined auction ${auctionId}`);
-    });
+        console.log(`User ${socket.id} joined auction ${auctionId}`);
+        });
 
     // Place bid
     socket.on(
@@ -42,7 +42,7 @@ export const setupAuctionSocket = (io: Server) => {
         if (amount <= auction.currentPrice) return;
 
         // Place bid and update current price
-        auction.bids.push({ bidder: userId, amount });
+        auction.bids.push({ bidder: "69d8c3d6496279bbfba7bb78", amount });
         auction.currentPrice = amount;
         await auction.save();
 
@@ -53,15 +53,14 @@ export const setupAuctionSocket = (io: Server) => {
           amount,
           currentPrice: amount,
         });
-      },
-    );
+    });
 
-    // Auction ended
-    socket.on("endAuction", async (auctionId: string) => {
-      await endAuctionAndBroadcast(auctionId, io);
+        // Auction ended
+        socket.on("endAuction", async (auctionId: string) => {
+            await endAuctionAndBroadcast(auctionId, io);
+        });
+        socket.on("disconnect", () => {
+            console.log("A user disconnected:", socket.id);
+        });
     });
-    socket.on("disconnect", () => {
-      console.log("A user disconnected:", socket.id);
-    });
-  });
-};
+}

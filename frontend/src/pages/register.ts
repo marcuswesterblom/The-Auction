@@ -23,8 +23,12 @@ export const renderRegisterForm = () => {
 
             <label for="password">Password:</label>
             <input type="password" id="registerPassword" class="register-input" required />
-
-            <button id="registerBtn" class="btn">Register user</button>
+            <div class="form-btn">
+              <button id="registerBtn" class="btn">Register user</button>
+            </div>
+            <div class="error-container">
+              <p id="errorMessage" class="error-message"></p>
+            </div>
         </form>
     </div>`;
 };
@@ -40,6 +44,8 @@ registerForm?.addEventListener("submit", async (e) => {
   const password = (
     document.getElementById("registerPassword") as HTMLInputElement
   ).value;
+  const errorMessage = document.getElementById("errorMessage");
+  if (!errorMessage) return;
 
   const response = await fetch("http://localhost:3000/register", {
     method: "POST",
@@ -47,10 +53,11 @@ registerForm?.addEventListener("submit", async (e) => {
     body: JSON.stringify({ username, email, password }),
   });
 
+  const data = await response.json();
+
   if (response.ok) {
     renderLoginForm();
-    location.href = "/";
   } else {
-    console.error("something went wrong");
+    errorMessage.innerHTML = data.message;
   }
 });
