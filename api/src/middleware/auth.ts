@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import type { UserDTO } from "../models/UserDTO.mjs";
-import { User } from "../models/Users.mjs";
+import { User } from "../models/User.mjs";
 
 export const auth = async (req: Request, res: Response, next: NextFunction) => {
   try {
