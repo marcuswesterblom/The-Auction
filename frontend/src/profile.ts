@@ -6,8 +6,8 @@ export const renderProfilePage = async () => {
   try {
     const data = await getUserprofile();
     app.innerHTML = `<h1>Hello, ${data.username}</h1>
-    <button class="btn" >View auctions</button>
-    <button class="btn" >Create Auction</button>`;
+    <a href="/auction.html" class="btn" >View auctions</a>
+    <a class="btn" >Create Auction</a>`;
   } catch (error) {
     app.innerHTML = `<h1>Could not fetch user profile.</h1>`;
     console.error(error);

@@ -20,10 +20,12 @@ export const renderLoginForm = () => {
 
         <label for="password">Password:</label>
         <input type="password" id="loginPassword" class="login-input" required />
-
-        <button id="loginBtn" class="btn">Log in</button>
+        
+        <div class="form-btn">
+          <button id="loginBtn" class="btn">Log in</button>
+        </div>
         <div class="error-container">
-        <p id="errorMessage" class="error-message"></p>
+          <p id="errorMessage" class="error-message"></p>
         </div>
     </form>`;
 };

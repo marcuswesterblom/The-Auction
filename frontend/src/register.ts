@@ -23,8 +23,9 @@ export const renderRegisterForm = () => {
 
             <label for="password">Password:</label>
             <input type="password" id="registerPassword" class="register-input" required />
-
-            <button id="registerBtn" class="btn">Register user</button>
+            <div class="form-btn">
+              <button id="registerBtn" class="btn">Register user</button>
+            </div>
             <div class="error-container">
               <p id="errorMessage" class="error-message"></p>
             </div>
