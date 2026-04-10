@@ -1,59 +1,67 @@
 import { Server } from "socket.io";
-import { Auction } from "../models/Auctions.mjs";
+import { Auction } from "../models/Auction.mjs";
 import { endAuctionAndBroadcast } from "./auctionUtils.mjs";
 import type { AuctionSocket } from "../types/socket.js";
 
 export const setupAuctionSocket = (io: Server) => {
-    io.on("connection", (socket: AuctionSocket) => {
-        console.log("A user connected:", socket.id);
+  io.on("connection", (socket: AuctionSocket) => {
+    console.log("A user connected:", socket.id);
 
-        // Join auction room
-        socket.on("joinAuction", async (auctionId: string) => {
-            socket.join(auctionId);
+    // Join auction room
+    socket.on("joinAuction", async (auctionId: string) => {
+      socket.join(auctionId);
 
-            const auction = await Auction.findById(auctionId);
-            if (!auction) return;
+      const auction = await Auction.findById(auctionId);
+      if (!auction) return;
 
-            socket.emit("auctionData", auction);
+      socket.emit("auctionData", auction);
 
-            console.log(`User ${socket.id} joined auction ${auctionId}`);
-        });
-        
-        // Place bid
-        socket.on("placeBid", async({ auctionId, amount }: { auctionId: string, amount: number }) => {
-            const userId = socket.data.userId;
-            const auction = await Auction.findById(auctionId);
-            if (!auction) return;
-
-            // Validation
-            // - Seller cannot bid on their own auction
-            // - Auction must be active, auction ends automatically after endTime
-            // - Bid must be a number and greater than 0
-            // - Bid must be higher than current price
-
-            if (auction.seller.toString() === userId) return;
-            if (new Date() > auction.endTime) {
-                await endAuctionAndBroadcast(auctionId, io);
-                return;
-            }
-            if (typeof amount !== "number" || amount <= 0) return;
-            if (amount <= auction.currentPrice) return;
-
-            // Place bid and update current price
-            auction.bids.push({ bidder: userId, amount });
-            auction.currentPrice = amount;
-            await auction.save();
-            
-            // Broadcast new bid to all clients in the auction room
-            io.to(auctionId).emit("newBid", { auctionId, userId, amount, currentPrice: amount });
-        });
-
-        // Auction ended
-        socket.on("endAuction", async (auctionId: string) => {
-            await endAuctionAndBroadcast(auctionId, io);
-        });
-        socket.on("disconnect", () => {
-            console.log("A user disconnected:", socket.id);
-        });
+      console.log(`User ${socket.id} joined auction ${auctionId}`);
     });
-}
+
+    // Place bid
+    socket.on(
+      "placeBid",
+      async ({ auctionId, amount }: { auctionId: string; amount: number }) => {
+        const userId = socket.data.userId;
+        const auction = await Auction.findById(auctionId);
+        if (!auction) return;
+
+        // Validation
+        // - Seller cannot bid on their own auction
+        // - Auction must be active, auction ends automatically after endTime
+        // - Bid must be a number and greater than 0
+        // - Bid must be higher than current price
+
+        if (auction.seller.toString() === userId) return;
+        if (new Date() > auction.endTime) {
+          await endAuctionAndBroadcast(auctionId, io);
+          return;
+        }
+        if (typeof amount !== "number" || amount <= 0) return;
+        if (amount <= auction.currentPrice) return;
+
+        // Place bid and update current price
+        auction.bids.push({ bidder: userId, amount });
+        auction.currentPrice = amount;
+        await auction.save();
+
+        // Broadcast new bid to all clients in the auction room
+        io.to(auctionId).emit("newBid", {
+          auctionId,
+          userId,
+          amount,
+          currentPrice: amount,
+        });
+      },
+    );
+
+    // Auction ended
+    socket.on("endAuction", async (auctionId: string) => {
+      await endAuctionAndBroadcast(auctionId, io);
+    });
+    socket.on("disconnect", () => {
+      console.log("A user disconnected:", socket.id);
+    });
+  });
+};

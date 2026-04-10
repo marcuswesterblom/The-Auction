@@ -1,5 +1,5 @@
 import express from "express";
-import { convertDbToUserDTO, type UserType } from "../models/Users.mjs";
+import { convertDbToUserDTO, type UserType } from "../models/User.mjs";
 import { registerUser } from "../controllers/registerController.mjs";
 
 export const registerRouter = express.Router();

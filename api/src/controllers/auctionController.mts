@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { Auction } from "../models/Auctions.mjs";
+import { Auction } from "../models/Auction.mjs";
 import jwt from "jsonwebtoken";
 import type { UserDTO } from "../models/UserDTO.mjs";
 

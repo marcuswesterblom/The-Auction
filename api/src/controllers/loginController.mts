@@ -1,4 +1,4 @@
-import { User } from "../models/Users.mjs";
+import { User } from "../models/User.mjs";
 import bcrypt from "bcryptjs";
 
 export const logIn = async (email: string, password: string) => {

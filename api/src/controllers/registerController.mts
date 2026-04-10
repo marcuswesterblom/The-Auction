@@ -1,4 +1,4 @@
-import { User, type UserType } from "../models/Users.mjs";
+import { User, type UserType } from "../models/User.mjs";
 import bcrypt from "bcryptjs";
 
 export const registerUser = async (user: UserType) => {

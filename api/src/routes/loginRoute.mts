@@ -1,7 +1,7 @@
 import express from "express";
 import jwt from "jsonwebtoken";
 import { logIn } from "../controllers/loginController.mjs";
-import { convertDbToUserDTO } from "../models/Users.mjs";
+import { convertDbToUserDTO } from "../models/User.mjs";
 
 export const loginRouter = express.Router();
 

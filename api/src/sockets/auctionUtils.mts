@@ -1,5 +1,5 @@
 import { Server } from "socket.io";
-import { Auction } from "../models/Auctions.mjs";
+import { Auction } from "../models/Auction.mjs";
 import type { Bid } from "../types/Bids.js";
 
 // Utility function to end an auction and broadcast the result to all clients in the auction room
