@@ -1,16 +1,14 @@
-
-h1, h2 {
+.auctions-title, .auction__title {
     font-size: var(--fontsize);
 }
 
-h1, h2, p {
+.auctions-title, .auction__title, .auctions-container p {
     margin: 0;
     padding: 0;
     font-weight: 200;
-    color: var(--color-green);
 }
 
-a, a:visited, a:active {
+.auction, .auction:visited, .auction:active {
     text-decoration: none;
 }
 
@@ -35,6 +33,7 @@ a, a:visited, a:active {
     padding: var(--padding-sm);
     background-color: var(--color-green-opacity);
     border: solid 1px var(--color-green);
+    color: var(--color-green);
 }
 .auctions-title {
     margin-bottom: 0.2rem;
