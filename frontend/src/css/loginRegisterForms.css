@@ -36,3 +36,13 @@ input[type="password"] {
   color: var(--color-green);
   font-family: var(--fontfamily-mono);
 }
+
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.error-message {
+  color: red;
+}

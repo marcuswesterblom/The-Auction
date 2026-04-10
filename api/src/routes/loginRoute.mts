@@ -8,10 +8,13 @@ export const loginRouter = express.Router();
 loginRouter.post("/", async (req, res) => {
   const { email, password } = req.body;
 
-  if (!email)
-    res.status(400).json({ message: "Can not log in without email." });
-  if (!password)
-    res.status(400).json({ message: "Can not log in without password." });
+  if (!email) {
+    return res.status(400).json({ message: "Can't access without email." });
+  }
+
+  if (!password) {
+    return res.status(400).json({ message: "Can't access without password." });
+  }
 
   try {
     const user = await logIn(email, password);
@@ -24,11 +27,11 @@ loginRouter.post("/", async (req, res) => {
 
       res.cookie("login", token, {
         expires,
-        httpOnly: false,
+        httpOnly: true,
       });
     }
 
-    res.status(200).json({ message: "logged in user" });
+    res.status(200).json({ message: "Access granted.", user: user.username });
   } catch (error) {
     console.error(error);
 

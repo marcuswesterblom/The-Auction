@@ -10,6 +10,7 @@ import { Server } from "socket.io";
 import auctionRouter from "./routes/auctionRoute.mjs";
 import { setupAuctionSocket } from "./sockets/auctionSocket.mjs";
 /* import { socketAuthMiddleware } from "./sockets/socketAuth.mjs"; */
+import { profileRouter } from "./routes/profileRoute.js";
 
 dotenv.config();
 
@@ -23,7 +24,9 @@ if (!port) throw new Error("port is not defined in environment variables");
 const app = express();
 
 const server = createServer(app);
-const io = new Server(server, { cors: { origin: "http://localhost:5173", credentials: true } });
+const io = new Server(server, {
+  cors: { origin: "http://localhost:5173", credentials: true },
+});
 
 app.use(
   cors({
@@ -36,6 +39,7 @@ app.use(cookieparser());
 
 app.use("/login", loginRouter);
 app.use("/register", registerRouter);
+app.use("/profile", profileRouter);
 app.use("/auctions", auctionRouter);
 
 /* io.use(socketAuthMiddleware); */

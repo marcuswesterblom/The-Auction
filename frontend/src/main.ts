@@ -6,6 +6,9 @@ import "./css/loginRegisterForms.css";
 import "./pages/auction";
 import { fetchAuctions } from "./services/auctionService";
 import { renderAuctions } from "./pages/auctions";
+import { startPage } from "./startPageUtil";
+
+startPage();
 
 document
   .getElementById("showRegisterBtn")
