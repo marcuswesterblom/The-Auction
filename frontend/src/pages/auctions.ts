@@ -56,8 +56,8 @@ export const renderAuctions = (auctions: Auction[]) => {
     auctionLink.href = `/auction/${auction._id}`;
     image.src = auction.image;
     title.textContent = auction.title;
-    bid.textContent = "Current bid: " + auction.currentPrice;
-    startPrice.textContent = "Start price: " + auction.startingPrice;
+    bid.textContent = `Current bid: ${auction.currentPrice}kr`;
+    startPrice.textContent = `Start price: ${auction.startingPrice}kr`;
 
     priceContainer.append(bid, startPrice);
     textContainer.append(title, priceContainer);
