@@ -1,5 +1,5 @@
-import { renderLoginForm } from "./login";
-import { renderRegisterForm } from "./register";
+import { renderLoginForm } from "./pages/login";
+import { renderRegisterForm } from "./pages/register";
 import "./css/variables.css";
 import "./css/style.css";
 import "./css/loginRegisterForms.css";
@@ -7,7 +7,7 @@ import "./css/profile.css";
 import "./pages/auction";
 import { fetchAuctions } from "./services/auctionService";
 import { renderAuctions } from "./pages/auctions";
-import { startPage } from "./startPageUtil";
+import { startPage } from "./utils/startPageUtil";
 
 startPage();
 
