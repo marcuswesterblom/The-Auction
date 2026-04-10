@@ -1,0 +1,36 @@
+h1, h2 {
+    font-size: var(--fontsize);
+}
+
+h1, h2, p {
+    font-weight: 200;
+    color: var(--color-green);
+}
+
+a, a:visited, a:active {
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+#app {
+    margin: var(--margin-lg);
+    align-items: flex-start;
+}
+
+.auction {
+    max-width: 100%;
+    width: 100%;
+    padding: var(--padding-sm);
+    border: solid 1px var(--color-green);
+}
+.auctions-title {
+    margin: 0;
+}
+.auction__image {
+    max-width: 100%;
+}
+
+.line {
+    width: 95%;
+    border: 1px solid var(--color-green);
+}

@@ -16,5 +16,7 @@ document
   ?.addEventListener("click", renderLoginForm);
 
 // test to see auctions
-const auctions = await fetchAuctions();
-renderAuctions(auctions);
+if (window.location.pathname === "/auctions") {
+  const auctions = await fetchAuctions();
+  renderAuctions(auctions);
+}

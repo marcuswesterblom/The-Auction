@@ -1,3 +1,5 @@
+import "../css/variables.css";
+import "../css/auctions.css";
 import type { Auction } from "../types/Auction";
 
 export const renderAuctions = (auctions: Auction[]) => {
@@ -34,7 +36,7 @@ export const renderAuctions = (auctions: Auction[]) => {
     const auctionLink = document.createElement("a");
     const image = document.createElement("img");
     const line = document.createElement("hr");
-    const title = document.createElement("h3");
+    const title = document.createElement("h2");
     const bid = document.createElement("p");
     const startPrice = document.createElement("p");
     const textContainer = document.createElement("div");
