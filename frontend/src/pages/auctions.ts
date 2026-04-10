@@ -30,9 +30,14 @@ export const renderAuctions = (auctions: Auction[]) => {
     return;
   }
 
+  //create container for all auctions
+  const auctionContainer = document.createElement("div");
+  auctionContainer.className = "auctions-container";
+
   //loop through auctions
   auctions.forEach((auction) => {
     //create elements
+
     const auctionLink = document.createElement("a");
     const image = document.createElement("img");
     const line = document.createElement("hr");
@@ -43,6 +48,7 @@ export const renderAuctions = (auctions: Auction[]) => {
     const priceContainer = document.createElement("div");
 
     //set class names
+
     auctionLink.className = "auction";
     image.className = "auction__image";
     line.className = "line";
@@ -62,7 +68,8 @@ export const renderAuctions = (auctions: Auction[]) => {
     priceContainer.append(bid, startPrice);
     textContainer.append(title, priceContainer);
     auctionLink.append(image, line, textContainer);
+    auctionContainer.appendChild(auctionLink);
 
-    app?.append(auctionLink);
+    app?.append(auctionContainer);
   });
 };
