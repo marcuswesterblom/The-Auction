@@ -10,8 +10,7 @@ export const registerUser = async (user: UserType) => {
 
   if (alreadyExistingUsername) throw new Error("Username is already in use.");
 
-  if (alreadyExistingEmail)
-    throw new Error("This email is already registered.");
+  if (alreadyExistingEmail) throw new Error("Email is already in use.");
 
   const salt = await bcrypt.genSalt();
   const hash = await bcrypt.hash(user.password, salt);
