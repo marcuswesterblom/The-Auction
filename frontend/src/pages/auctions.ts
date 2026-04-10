@@ -1,18 +1,27 @@
 import type { Auction } from "../types/Auction";
 
 export const renderAuctions = (auctions: Auction[]) => {
-  //
+  //get wrapper div and h1
   const app = document.getElementById("app");
   const pageTitle = document.getElementById("page-title");
-  if (pageTitle) {
-    pageTitle.className = "auctions-title";
-    pageTitle.innerText = "Auctions";
-    app?.appendChild(pageTitle);
-  } else {
+
+  if (!pageTitle) {
     const title = document.createElement("h1");
     title.className = "auctions-title";
     title.textContent = "Auctions";
     app?.appendChild(title);
+  } else {
+    pageTitle.className = "auctions-title";
+    pageTitle.innerText = "Auctions";
+    app?.appendChild(pageTitle);
+  }
+
+  // if no auctions exist, displays message and returns
+  if (!auctions || auctions.length === 0) {
+    const message = document.createElement("p");
+    message.className = "no-auctions-message";
+    message.innerText = "No auctions available";
+    return;
   }
 
   //loop through auctions
@@ -45,7 +54,6 @@ export const renderAuctions = (auctions: Auction[]) => {
 
     priceContainer.append(bid, startPrice);
     textContainer.append(title, priceContainer);
-
     auctionDiv.append(image, line, textContainer);
 
     app?.append(auctionDiv);
