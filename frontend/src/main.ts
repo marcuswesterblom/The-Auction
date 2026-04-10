@@ -4,6 +4,8 @@ import "./css/variables.css";
 import "./css/style.css";
 import "./css/loginRegisterForms.css";
 import "./pages/auction";
+import { fetchAuctions } from "./services/auctionService";
+import { renderAuctions } from "./pages/auctions";
 
 document
   .getElementById("showRegisterBtn")
@@ -13,3 +15,6 @@ document
   .getElementById("showLoginBtn")
   ?.addEventListener("click", renderLoginForm);
 
+// test to see auctions
+const auctions = await fetchAuctions();
+renderAuctions(auctions);
