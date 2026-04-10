@@ -3,6 +3,7 @@ import { renderRegisterForm } from "./register";
 import "./css/variables.css";
 import "./css/style.css";
 import "./css/loginRegisterForms.css";
+import "./css/profile.css";
 import "./pages/auction";
 import { fetchAuctions } from "./services/auctionService";
 import { renderAuctions } from "./pages/auctions";
