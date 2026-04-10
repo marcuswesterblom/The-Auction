@@ -1,3 +1,5 @@
+import { renderProfilePage } from "./profile";
+
 const loginForm = document.getElementById("loginFormContainer");
 
 export const renderLoginForm = () => {
@@ -48,7 +50,7 @@ loginForm?.addEventListener("submit", async (e) => {
   const data = await response.json();
 
   if (response.ok) {
-    errorMessage.innerHTML = "";
+    renderProfilePage();
     console.log("inloggad: ", response.ok, "Hello, ", data.user);
   } else {
     errorMessage.innerHTML = data.message;

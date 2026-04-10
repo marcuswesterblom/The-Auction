@@ -56,7 +56,6 @@ registerForm?.addEventListener("submit", async (e) => {
 
   if (response.ok) {
     renderLoginForm();
-    location.href = "/";
   } else {
     errorMessage.innerHTML = data.message;
   }
