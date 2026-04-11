@@ -61,7 +61,7 @@ export const renderAuctions = (auctions: Auction[]) => {
     priceContainer.className = "price-container";
 
     //set elements to auction properties
-    auctionLink.href = `/auction/${auction._id}`;
+    auctionLink.href = `/auction.html?auctionId=${auction._id}`;
     image.src = auction.image;
     title.textContent = auction.title;
     bid.textContent = `Current bid: ${auction.currentPrice}kr`;
