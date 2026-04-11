@@ -13,6 +13,7 @@
 }
 
 #app {
+    max-width: 100%;
     margin: var(--margin-lg);
     display: block;
 }
@@ -36,8 +37,9 @@
     color: var(--color-green);
 }
 .auctions-title {
+    width: 100%;
     margin-bottom: 0.2rem;
-    justify-self: flex-start;
+    text-align: left;
 }
 .auction__image {
     align-self: center;
