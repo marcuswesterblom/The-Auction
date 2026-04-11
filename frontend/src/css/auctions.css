@@ -37,6 +37,7 @@
 }
 .auctions-title {
     margin-bottom: 0.2rem;
+    justify-self: flex-start;
 }
 .auction__image {
     align-self: center;

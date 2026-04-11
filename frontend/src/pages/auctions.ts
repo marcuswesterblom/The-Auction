@@ -1,5 +1,5 @@
-import "../css/variables.css";
 import "../css/style.css";
+import "../css/variables.css";
 import "../css/auctions.css";
 import type { Auction } from "../types/Auction";
 import { fetchAuctions } from "../services/auctionService";
