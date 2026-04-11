@@ -7,7 +7,7 @@ export const renderProfilePage = async () => {
     const data = await getUserprofile();
     app.innerHTML = `<h1>Hello, ${data.username}</h1>
     <div class="links">
-      <a href="/auction.html" class="btn" >View auctions</a>
+      <a href="/auctions" class="btn" >View auctions</a>
       <a class="btn" >Create auction</a>
     </div>`;
   } catch (error) {

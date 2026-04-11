@@ -1,6 +1,8 @@
 import "../css/variables.css";
+import "../css/style.css";
 import "../css/auctions.css";
 import type { Auction } from "../types/Auction";
+import { fetchAuctions } from "../services/auctionService";
 
 export const renderAuctions = (auctions: Auction[]) => {
   //get wrapper div and h1
@@ -73,3 +75,7 @@ export const renderAuctions = (auctions: Auction[]) => {
     app?.append(auctionContainer);
   });
 };
+
+const auctions = await fetchAuctions();
+console.log(auctions);
+renderAuctions(auctions);
