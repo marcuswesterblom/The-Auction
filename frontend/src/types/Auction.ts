@@ -11,5 +11,6 @@ export type Auction = {
   winner?: string;
   isActive: boolean;
   endTime: string;
+  createdAt: string;
   bids: Bid[];
 };

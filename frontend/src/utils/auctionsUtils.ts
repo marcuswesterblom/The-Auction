@@ -58,3 +58,28 @@ export const renderAuctions = (auctions: Auction[]) => {
     auctionsContainer.appendChild(auctionLink);
   });
 };
+
+export const sortAuctions = (
+  sortBy: string,
+  auctions: Auction[],
+): Auction[] => {
+  let sortedAuctions = [...auctions]; // create copy so as not to mutate original
+
+  switch (sortBy) {
+    case "createdAt":
+      // show newest auctions first
+      sortedAuctions.sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      );
+      break;
+    case "timeLeft":
+      // show auctions that end soon first
+      sortedAuctions.sort(
+        (a, b) => new Date(a.endTime).getTime() - new Date(b.endTime).getTime(),
+      );
+      break;
+  }
+
+  return sortedAuctions;
+};

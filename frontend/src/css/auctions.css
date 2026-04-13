@@ -18,6 +18,26 @@
     display: block;
 }
 
+.sort {
+    width: 100%;
+    display: flex;
+    justify-content: end;
+    margin: var(--margin-md) 0 var(--margin-sm);
+}
+
+select, ::picker(select) {
+    appearance: base-select;
+}
+
+select {
+    color: var(--color-green);
+    background-color: var(--color-green-opacity);
+    border: 1px solid var(--color-green);
+}
+option {
+    color: black;
+}
+
 .auctions-header {
     display: flex;
     justify-content: space-between;
