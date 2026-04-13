@@ -9,7 +9,12 @@
 
 <body>
     <div id="app">
-        <h1 id="page-title"></h1>
+        <div class="auctions-header">
+            <h1 id="page-title">Auctions</h1>
+            <a href="/auction-form" class="create-auction-link">Create auction</a>
+        </div>
+
+        <div id="auctions-container"></div>
     </div>
     <script type="module" src="./src/pages/auctions.ts"></script>
 </body>

@@ -6,40 +6,20 @@ import { fetchAuctions } from "../services/auctionService";
 
 export const renderAuctions = (auctions: Auction[]) => {
   //get wrapper div and h1
-  const app = document.getElementById("app");
-  if (app) {
-    app.innerHTML = "";
-  }
-
-  const pageTitle = document.getElementById("page-title");
-
-  if (!pageTitle) {
-    const title = document.createElement("h1");
-    title.className = "auctions-title";
-    title.textContent = "Auctions";
-    app?.appendChild(title);
-  } else {
-    pageTitle.className = "auctions-title";
-    pageTitle.innerText = "Auctions";
-    app?.appendChild(pageTitle);
-  }
+  const auctionsContainer = document.getElementById("auctions-container");
+  if (!auctionsContainer) return;
+  auctionsContainer.innerHTML = "";
 
   // if no auctions exist, displays message and returns
   if (!auctions || auctions.length === 0) {
-    const message = document.createElement("p");
-    message.className = "no-auctions-message";
-    message.innerText = "No auctions available";
+    auctionsContainer.innerHTML =
+      "<p class='no-auctions-message'>No auctions available</p>";
     return;
   }
-
-  //create container for all auctions
-  const auctionContainer = document.createElement("div");
-  auctionContainer.className = "auctions-container";
 
   //loop through auctions
   auctions.forEach((auction) => {
     //create elements
-
     const auctionLink = document.createElement("a");
     const image = document.createElement("img");
     const line = document.createElement("hr");
@@ -50,7 +30,6 @@ export const renderAuctions = (auctions: Auction[]) => {
     const priceContainer = document.createElement("div");
 
     //set class names
-
     auctionLink.className = "auction";
     image.className = "auction__image";
     line.className = "line";
@@ -70,12 +49,9 @@ export const renderAuctions = (auctions: Auction[]) => {
     priceContainer.append(bid, startPrice);
     textContainer.append(title, priceContainer);
     auctionLink.append(image, line, textContainer);
-    auctionContainer.appendChild(auctionLink);
-
-    app?.append(auctionContainer);
+    auctionsContainer.appendChild(auctionLink);
   });
 };
 
 const auctions = await fetchAuctions();
-console.log(auctions);
 renderAuctions(auctions);
