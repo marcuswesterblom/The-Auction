@@ -8,6 +8,7 @@ a {
     color: var(--color-muted-green);
     text-decoration: none;
     font-family: var(--fontfamily-mono);
+    white-space: nowrap;
 }
 
 input {
