@@ -8,14 +8,17 @@ import { renderAuctions, sortAuctions } from "../utils/auctionsUtils";
 try {
   const auctions = await fetchAuctions();
   const sortSelect = document.getElementById("sort-by") as HTMLSelectElement;
+
+  //make sure auctions render out according to value in select
+  const sortedInitial = sortAuctions(sortSelect.value, auctions);
+  renderAuctions(sortedInitial);
+
   sortSelect.addEventListener("change", () => {
     const value = sortSelect.value;
 
     const sorted = sortAuctions(value, auctions);
     renderAuctions(sorted);
   });
-
-  renderAuctions(auctions);
 } catch (error) {
   console.log("Logged out");
   const app = document.getElementById("app");

@@ -66,18 +66,39 @@ export const sortAuctions = (
   let sortedAuctions = [...auctions]; // create copy so as not to mutate original
 
   switch (sortBy) {
-    case "createdAt":
+    case "createdAtDesc":
       // show newest auctions first
       sortedAuctions.sort(
         (a, b) =>
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
       );
       break;
-    case "timeLeft":
+    case "createdAtAsc":
+      // show oldest first
+      sortedAuctions.sort(
+        (a, b) =>
+          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+      );
+      break;
+    case "timeLeftAsc":
       // show auctions that end soon first
       sortedAuctions.sort(
         (a, b) => new Date(a.endTime).getTime() - new Date(b.endTime).getTime(),
       );
+      break;
+    case "timeLeftDesc":
+      // show auctions that end soon first
+      sortedAuctions.sort(
+        (a, b) => new Date(b.endTime).getTime() - new Date(a.endTime).getTime(),
+      );
+      break;
+    case "priceAsc":
+      // show auctions with lowest price first
+      sortedAuctions.sort((a, b) => a.currentPrice - b.currentPrice);
+      break;
+    case "priceDesc":
+      // show auctions with highest price first
+      sortedAuctions.sort((a, b) => b.currentPrice - a.currentPrice);
       break;
   }
 

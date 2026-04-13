@@ -17,8 +17,12 @@
         </header>
         <div class="sort">
             <select name="sort-by" id="sort-by">
-                <option value="createdAt">Created (newest first)</option>
-                <option value="timeLeft">Time left (least to most)</option>
+                <option value="createdAtDesc" selected>Created (newest first)</option>
+                <option value="createdAtAsc">Created (oldest first)</option>
+                <option value="timeLeftAsc">Least time left</option>
+                <option value="timeLeftDesc">Most time left</option>
+                <option value="priceAsc">Lowest current price</option>
+                <option value="priceDesc">Highest current price</option>
             </select>
         </div>
         <section id="auctions-container"></section>
