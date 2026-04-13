@@ -38,11 +38,21 @@ input:focus {
     flex-wrap: wrap;
     gap: 10px;
 }
+.btn-place-bid {
+    padding: var(--padding-sm) var(--padding-md);
+    background-color: var(--color-green);
+    color: var(--color-background);
+    border: none;
+    font-family: var(--fontfamily-mono);
+    cursor: pointer;}
 
 @media screen and (min-width: 660px){
     body{
         display: flex;
         justify-content: center;
         align-items: center;
+    }
+    #app {
+        max-width: 60% !important;
     }
 }

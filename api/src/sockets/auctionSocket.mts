@@ -7,12 +7,13 @@ import { User } from "../models/User.mjs";
 export const setupAuctionSocket = (io: Server) => {
     io.on("connection", (socket: AuctionSocket) => {
         console.log("A user connected:", socket.id);
-
+        
         // Join auction room
         socket.on("joinAuction", async (auctionId: string) => {
             socket.join(auctionId);
 
-            const auction = await Auction.findById(auctionId);
+            const auction = await Auction.findById(auctionId)
+                .populate("bids.bidder", "username");
             if (!auction) return;
 
             socket.emit("auctionData", auction);
@@ -23,8 +24,12 @@ export const setupAuctionSocket = (io: Server) => {
     // Place bid
     socket.on(
       "placeBid",
-      async ({ auctionId, amount }: { auctionId: string; amount: number }) => {
-        const { userId, username } = socket.data.user;
+      async ({ auctionId, amount }) => {
+        if (!socket.data.user) {
+            console.log("No user on socket!");
+            return;
+        }
+        const { id, username } = socket.data.user;
         
         const auction = await Auction.findById(auctionId);
         if (!auction) return;
@@ -35,16 +40,26 @@ export const setupAuctionSocket = (io: Server) => {
         // - Bid must be a number and greater than 0
         // - Bid must be higher than current price
 
-        if (auction.seller.toString() === userId) return;
-        if (new Date() > auction.endTime) {
-          await endAuctionAndBroadcast(auctionId, io);
-          return;
+        if (auction.seller.toString() === id) {
+            socket.emit("bidError", { message: "Sellers cannot bid on their own auctions" });
+            return;
         }
-        if (typeof amount !== "number" || amount <= 0) return;
-        if (amount <= auction.currentPrice) return;
+        if (new Date() > auction.endTime) {
+        socket.emit("bidError", { message: "Auction has ended" });
+        await endAuctionAndBroadcast(auctionId, io);
+        return;
+        }
+        if (typeof amount !== "number" || amount <= 0) {
+        socket.emit("bidError", { message: "Invalid bid amount" });
+        return;
+        }
+        if (amount <= auction.currentPrice) {
+        socket.emit("bidError", { message: `Bid must be higher than current price (${auction.currentPrice} kr)` });
+        return;
+        }
 
         // Place bid and update current price
-        auction.bids.push({ bidder: userId, amount });
+        auction.bids.push({ bidder: id, amount });
         auction.currentPrice = amount;
         await auction.save();
 
@@ -52,11 +67,12 @@ export const setupAuctionSocket = (io: Server) => {
         io.to(auctionId).emit("newBid", {
           auctionId,
           user: { 
-            id: userId, 
+            id: id, 
             username 
         },
           amount,
           currentPrice: amount,
+          time: new Date().toISOString(),
         });
     });
 

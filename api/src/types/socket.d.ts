@@ -7,6 +7,6 @@ export interface SocketUser {
 
 export interface AuctionSocket extends Socket {
     data: {
-        user: SocketUser;
+        user?: SocketUser;
     };
 }

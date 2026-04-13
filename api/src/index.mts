@@ -9,7 +9,7 @@ import { createServer } from "node:http";
 import { Server } from "socket.io";
 import auctionRouter from "./routes/auctionRoute.mjs";
 import { setupAuctionSocket } from "./sockets/auctionSocket.mjs";
-/* import { socketAuthMiddleware } from "./sockets/socketAuth.mjs"; */
+ import { socketAuthMiddleware } from "./sockets/socketAuth.mjs";
 import { profileRouter } from "./routes/profileRoute.js";
 
 dotenv.config();
@@ -42,7 +42,7 @@ app.use("/register", registerRouter);
 app.use("/profile", profileRouter);
 app.use("/auctions", auctionRouter);
 
-/* io.use(socketAuthMiddleware); */
+io.use(socketAuthMiddleware);
 
 // Conncet Socket.IO
 setupAuctionSocket(io);

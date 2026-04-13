@@ -28,6 +28,8 @@ loginRouter.post("/", async (req, res) => {
       res.cookie("login", token, {
         expires,
         httpOnly: true,
+        sameSite: "lax",
+        secure: false
       });
     }
 
