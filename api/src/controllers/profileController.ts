@@ -7,18 +7,11 @@ export const getProfile = async (req: Request, res: Response) => {
   try {
     const token = req.cookies["login"];
 
-    if (!token) {
+    if (!req.user) {
       return res.status(401).json({ message: "No token found." });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as UserDTO;
-    const userProfile = await User.findById(decoded.id);
-
-    if (!userProfile) {
-      return res.status(404).json({ message: "User not found" });
-    }
-
-    res.status(200).json({ username: userProfile.username });
+    res.status(200).json({ username: req.user.username });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal error" });

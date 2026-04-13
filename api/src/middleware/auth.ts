@@ -19,6 +19,12 @@ export const auth = async (req: Request, res: Response, next: NextFunction) => {
       return res.status(403).json({ message: "User not authorized" });
     }
 
+    req.user = {
+      id: foundUser.id,
+      username: foundUser.username,
+      email: foundUser.email,
+    };
+
     next();
   } catch (error) {
     return res.status(401).json({ message: "Invalid token" });
