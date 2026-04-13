@@ -53,5 +53,14 @@ export const renderAuctions = (auctions: Auction[]) => {
   });
 };
 
-const auctions = await fetchAuctions();
-renderAuctions(auctions);
+try {
+  const auctions = await fetchAuctions();
+  renderAuctions(auctions);
+} catch (error) {
+  console.log("Logged out");
+  const app = document.getElementById("app");
+  if (app) {
+    app.innerHTML =
+      "<p>You need to log in to view auctions</p> <a href='/login' class='go-to-login'>Log in</a>";
+  }
+}
