@@ -35,6 +35,8 @@ socket.on("connect", () => {
         });
          
         document.querySelector(".text-container")!.textContent = auction.description;
+
+        
     });
 
     // Listen for new bids
@@ -48,7 +50,7 @@ socket.on("connect", () => {
         console.log("Auction ended:", result);
     });
 
-    const placeBidBtn = document.querySelector(".place-bid-btn") as HTMLButtonElement;
+    const placeBidBtn = document.querySelector(".btn") as HTMLButtonElement;
 
     if (placeBidBtn) {
         placeBidBtn.addEventListener("click", () => {
@@ -56,7 +58,8 @@ socket.on("connect", () => {
             const bidAmount = Number(bidAmountInput.value);
             
             if (isNaN(bidAmount) || bidAmount <= 0) {
-                console.error("Invalid bid amount");
+                alert("Invalid bid amount");
+                bidAmountInput.value = "";
                 return;
             }
             
