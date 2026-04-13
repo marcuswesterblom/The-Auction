@@ -4,6 +4,13 @@ import "../css/auctions.css";
 import type { Auction } from "../types/Auction";
 import { fetchAuctions } from "../services/auctionService";
 
+const checkAuth = () => {
+  const cookies = document.cookie;
+  if (!cookies.includes("login")) {
+    window.location.href = "/index.html";
+  }
+};
+
 export const renderAuctions = (auctions: Auction[]) => {
   //get wrapper div and h1
   const auctionsContainer = document.getElementById("auctions-container");
@@ -53,5 +60,6 @@ export const renderAuctions = (auctions: Auction[]) => {
   });
 };
 
+checkAuth();
 const auctions = await fetchAuctions();
 renderAuctions(auctions);

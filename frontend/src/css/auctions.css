@@ -31,6 +31,20 @@
     border: 1px solid var(--color-green);
     padding: var(--padding-xs);
     max-width: 100%;
+    background: linear-gradient(to right, var(--color-green-opacity) 50%, transparent 50%);
+    background-size: 200% 100%;
+    background-position: right;
+    transition: background-position 0.4s ease-in, color 0.4s ease-in;
+}
+.create-auction-link:hover {
+    background-position: left;
+    transform: scale(1.05);
+}
+
+@keyframes color-fade {
+    0% {
+        background: linear-gradient(to-bottom,);
+    }
 }
 #auctions-container {
     display: flex;
@@ -50,6 +64,10 @@
     border: solid 1px var(--color-green);
     color: var(--color-green);
 }
+.auction:hover {
+    transform: scale(1.02);
+}
+
 #page-title {
     max-width: 100%;
     text-align: left;

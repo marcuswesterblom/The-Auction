@@ -5,16 +5,16 @@ import {
   getAuctionById,
   getAuctions,
 } from "../controllers/auctionController.mjs";
-import { requireLogin } from "../middleware/requireLogin.mjs";
+import { auth } from "../middleware/auth.js";
 
 const auctionRouter = Router();
 
 // GET - All auctions
-auctionRouter.get("/", requireLogin, getAuctions);
+auctionRouter.get("/", auth, getAuctions);
 // GET - One auction
-auctionRouter.get("/:id", requireLogin, getAuctionById);
+auctionRouter.get("/:id", auth, getAuctionById);
 // POST - Create auction
-auctionRouter.post("/", requireLogin, createAuction);
+auctionRouter.post("/", auth, createAuction);
 // DELETE - Delete auction
 //Maybe remove this completely if user shouldn't be able to delete auction
 auctionRouter.delete("/:id", deleteAuction);
