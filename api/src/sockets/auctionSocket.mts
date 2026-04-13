@@ -2,6 +2,7 @@ import { Server } from "socket.io";
 import { Auction } from "../models/Auction.mjs";
 import { endAuctionAndBroadcast } from "./auctionUtils.mjs";
 import type { AuctionSocket } from "../types/socket.js";
+import { User } from "../models/User.mjs";
 
 export const setupAuctionSocket = (io: Server) => {
     io.on("connection", (socket: AuctionSocket) => {
@@ -23,7 +24,8 @@ export const setupAuctionSocket = (io: Server) => {
     socket.on(
       "placeBid",
       async ({ auctionId, amount }: { auctionId: string; amount: number }) => {
-        const userId = socket.data.userId;
+        const { userId, username } = socket.data.user;
+        
         const auction = await Auction.findById(auctionId);
         if (!auction) return;
 
@@ -42,14 +44,17 @@ export const setupAuctionSocket = (io: Server) => {
         if (amount <= auction.currentPrice) return;
 
         // Place bid and update current price
-        auction.bids.push({ bidder: "69d8c3d6496279bbfba7bb78", amount });
+        auction.bids.push({ bidder: userId, amount });
         auction.currentPrice = amount;
         await auction.save();
 
         // Broadcast new bid to all clients in the auction room
         io.to(auctionId).emit("newBid", {
           auctionId,
-          userId,
+          user: { 
+            id: userId, 
+            username 
+        },
           amount,
           currentPrice: amount,
         });

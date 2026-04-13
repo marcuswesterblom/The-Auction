@@ -1,7 +1,12 @@
 import { Socket, DefaultEventsMap } from "socket.io";
 
-export interface AuctionSocketEvents {
+export interface SocketUser {
     userId: string;
+    username: string;
 }
 
-export type AuctionSocket = Socket<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap, AuctionSocketEvents>;
+export interface AuctionSocket extends Socket {
+    data: {
+        user: SocketUser;
+    };
+}

@@ -1,4 +1,4 @@
-/* import { Socket } from "socket.io";
+import { Socket } from "socket.io";
 import jwt from "jsonwebtoken";
 import cookie from "cookie";
 
@@ -18,10 +18,18 @@ export const socketAuthMiddleware = (socket: Socket, next: (err?: Error) => void
     }
 
     try {
-        const decoded = jwt.verify(token, jwtsecret) as { userId: string };
-        socket.data.userId = decoded.userId;
+        const decoded = jwt.verify(token, jwtsecret) as { 
+            userId: string; 
+            username?: string 
+        };
+        
+        socket.data.user = {
+            userId: decoded.userId,
+            username: decoded.username ?? "Unknown"
+        };
+
         next();
     } catch (err) {
         return next(new Error("Authentication error: Invalid token"));
     }
-}; */
+};

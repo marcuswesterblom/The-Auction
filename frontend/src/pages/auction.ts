@@ -43,6 +43,9 @@ socket.on("connect", () => {
     socket.on("newBid", (bid) => {
         console.log("New bid:", bid);
         document.querySelector(".auction__current-bid")!.textContent = `${bid.amount}`;
+        const item = document.createElement("p");
+        item.textContent = `${bid.user.username} placed a bid of ${bid.amount}`;
+        document.querySelector(".bid-container")!.appendChild(item);
     });
 
     // Auction ended
