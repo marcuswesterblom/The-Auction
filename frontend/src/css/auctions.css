@@ -70,9 +70,6 @@
     border: solid 1px var(--color-green);
     color: var(--color-green);
 }
-.auction:hover {
-    transform: scale(1.02);
-}
 
 #page-title {
     max-width: 100%;
