@@ -1,27 +1,36 @@
-/* import { Socket } from "socket.io";
+import { Socket } from "socket.io";
 import jwt from "jsonwebtoken";
 import cookie from "cookie";
 
-const jwtsecret = process.env.JWT_SECRET!;
 
 export const socketAuthMiddleware = (socket: Socket, next: (err?: Error) => void) => {
+
+    const jwtsecret = process.env.JWT_SECRET!;
+
+    try {
+
     const cookies = socket.handshake.headers.cookie;
     if (!cookies) {
-        return next(new Error("Authentication error: No cookies found"));
+        return next(new Error("No cookies"));
     }
 
     const parsedCookies = cookie.parse(cookies);
-    const token = parsedCookies.token;
+    const token = parsedCookies.login;
 
-    if (!token) {
-        return next(new Error("Authentication error: No token found"));
-    }
+    if (!token) return next(new Error("No token provided"));
 
-    try {
-        const decoded = jwt.verify(token, jwtsecret) as { userId: string };
-        socket.data.userId = decoded.userId;
-        next();
+        const decoded = jwt.verify(token, jwtsecret) as { 
+            id: string; 
+            username?: string 
+        };
+        
+        socket.data.user = {
+            id: decoded.id,
+            username: decoded.username ?? "Unknown"
+        };
+        
+        return next();
     } catch (err) {
-        return next(new Error("Authentication error: Invalid token"));
+        return next(new Error("Invalid token"));
     }
-}; */
+};

@@ -1,5 +1,8 @@
 export type Bid = {
-  bidder: string;
+  bidder: {
+    _id: string;
+    username: string;
+  };
   amount: number;
   time: string;
 };
