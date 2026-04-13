@@ -1,0 +1,8 @@
+input {
+  margin-bottom: var(--margin-md);
+  border: 2px solid var(--color-green);
+  background-color: var(--color-green-opacity);
+  height: 2rem;
+  color: var(--color-green);
+  font-family: var(--fontfamily-mono);
+}

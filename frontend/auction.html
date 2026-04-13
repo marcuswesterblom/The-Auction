@@ -7,20 +7,23 @@
   </head>
   <body>
     <div id="app">
-        <h1 id="auctionTitle"></h1>
-        <div id="auctionContainer">
-            <div class="img-container"></div>
-            <span id="break"></span>
+        <h1 class="auctions-title"></h1>
+        <div id="auctionContainer" class="auction">
+            <img class="auction__image">
+            <span class="line"></span>
 
-            <p>Ends in: <span id="endTime"></span></p>
-            <p>Current bid: <span id="currentBid"></span>kr</p>
-            <p>Start price: <span id="startPrice"></span>kr</p>
+            <p>Ends in: <span class="auction__end-time"></span></p>
 
-            <p id="description"></p>
+            <div class="price-container">
+                <p>Current bid: <span class="auction__current-bid"></span>kr</p>
+                <p class="start-price-text">Start price: <span class="auction__start-price"></span>kr</p>
+            </div>
+
+            <p class="text-container"></p>
 
             <div class="bid-container">
-                <input type="number" id="bidAmount" placeholder="Enter your bid" />
-                <button type="button" id="placeBidBtn" class="btn">Place Bid</button>
+                <input type="number" class="bid-amount" placeholder="Enter your bid" />
+                <button type="button" class="place-bid-btn">Place Bid</button>
             </div>
         </div>
     </div>
