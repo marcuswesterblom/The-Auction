@@ -16,10 +16,10 @@ export const renderLoginForm = () => {
     <h2>Login</h2>
     <form id="loginForm">
         <label for="email">Email:</label>
-        <input type="text" id="loginEmail" class="login-input" required autocomplete="off" />
+        <input type="text" id="loginEmail" required autocomplete="off" />
 
         <label for="password">Password:</label>
-        <input type="password" id="loginPassword" class="login-input" required />
+        <input type="password" id="loginPassword" required />
         
         <div class="form-btn">
           <button id="loginBtn" class="btn">Log in</button>

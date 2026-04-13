@@ -16,13 +16,13 @@ export const renderRegisterForm = () => {
         <h2>Register</h2>
         <form id="registerForm">
             <label for="username">Username:</label>
-            <input type="text" id="registerUsername" class="register-input" required autocomplete="off" />
+            <input type="text" id="registerUsername" required autocomplete="off" />
 
             <label for="email">Email:</label>
             <input type="email" id="registerEmail" required autocomplete="off" />
 
             <label for="password">Password:</label>
-            <input type="password" id="registerPassword" class="register-input" required />
+            <input type="password" id="registerPassword" required />
             <div class="form-btn">
               <button id="registerBtn" class="btn">Register user</button>
             </div>

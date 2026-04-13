@@ -8,7 +8,7 @@ export const renderProfilePage = async () => {
     app.innerHTML = `<h1>Hello, ${data.username}</h1>
     <div class="links">
       <a href="/auctions" class="btn" >View auctions</a>
-      <a class="btn" >Create auction</a>
+      <a href="/auction-form" class="btn" >Create auction</a>
     </div>`;
   } catch (error) {
     app.innerHTML = `<h1>Could not fetch user profile.</h1>`;
