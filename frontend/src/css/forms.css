@@ -3,9 +3,10 @@
 }
 
 .login-container,
-.register-container {
+.register-container,
+.form-container {
   color: var(--color-green);
-  margin-top: var(--margin-lg);
+  margin: var(--margin-lg);
 }
 
 #loginForm,
@@ -25,9 +26,13 @@
   align-self: center;
 }
 
+.page-title {
+  color: var(--color-green);
+}
+
 label,
 input {
-  width: 55%;
+  width: 85%;
   align-self: center;
 }
 
@@ -50,9 +55,18 @@ input[type="text"],
 input[type="email"],
 input[type="password"],
 input[type="datetime-local"],
-input[type="number"] {
+input[type="number"],
+input[type="file"] {
   color: var(--color-green);
   font-family: var(--fontfamily-mono);
+}
+
+input[type="file"]::file-selector-button {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-green);
+  color: var(--color-green);
+  font-family: var(--fontfamily-mono);
+  cursor: pointer;
 }
 
 .form-btn {

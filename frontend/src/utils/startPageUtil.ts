@@ -8,10 +8,10 @@ export const startPage = async () => {
 
     if (loggedinUser) {
       renderProfilePage();
-    } else {
-      renderLoginForm();
-    }
+    } //  else {
+    //   renderLoginForm();
+    // }
   } catch (error) {
-    renderLoginForm();
+    console.log("user not logged in");
   }
 };
