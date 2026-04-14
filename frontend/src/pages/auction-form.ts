@@ -74,7 +74,6 @@ document.getElementById("createForm")?.addEventListener("submit", async (e) => {
 
   if (respone.ok) {
     location.href = "/auctions";
-    console.log(image);
   } else {
     errorMessage.innerHTML = data.message;
   }
