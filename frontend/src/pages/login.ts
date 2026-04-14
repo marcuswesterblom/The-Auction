@@ -1,3 +1,4 @@
+import type { Message } from "../types/message";
 import { renderProfilePage } from "./profile";
 
 const loginForm = document.getElementById("loginFormContainer");
@@ -49,11 +50,11 @@ loginForm?.addEventListener("submit", async (e) => {
     credentials: "include",
   });
 
-  const data = await response.json();
+  const data: Message = await response.json();
 
   if (response.ok) {
     renderProfilePage();
-    console.log("inloggad: ", response.ok, "Hello, ", data.user);
+    console.log(data);
   } else {
     errorMessage.innerHTML = data.message;
   }

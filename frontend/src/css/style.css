@@ -10,9 +10,10 @@ body {
   background-color: var(--color-background);
   scroll-behavior: smooth;
   font-family: var(--fontfamily-mono);
+  color: var(--color-green);
 }
 
-#app {
+.start-page {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -21,7 +22,7 @@ body {
   color: var(--color-green);
 }
 
-h1 {
+.start-header {
   margin-top: var(--margin-xxlg);
   color: var(--color-green);
   font-family: var(--fontfamily-mono);

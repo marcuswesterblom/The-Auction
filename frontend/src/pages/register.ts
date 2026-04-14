@@ -1,3 +1,4 @@
+import type { Message } from "../types/message";
 import { renderLoginForm } from "./login";
 
 const registerForm = document.getElementById("registerFormContainer");
@@ -53,7 +54,7 @@ registerForm?.addEventListener("submit", async (e) => {
     body: JSON.stringify({ username, email, password }),
   });
 
-  const data = await response.json();
+  const data: Message = await response.json();
 
   if (response.ok) {
     renderLoginForm();
