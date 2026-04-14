@@ -1,7 +1,7 @@
 import { Socket, DefaultEventsMap } from "socket.io";
 
 export interface SocketUser {
-    userId: string;
+    id: string;
     username: string;
 }
 
