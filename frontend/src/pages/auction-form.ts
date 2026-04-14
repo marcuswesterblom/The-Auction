@@ -12,13 +12,13 @@ export const createAuctionForm = () => {
 
   createAuctionContainer.innerHTML = `
   <div class="create-auction-container" >
-  <h2>Create auction</h2>
+  <h2 class="page-title">Create auction</h2>
   <form id="createForm">
         <label for="title">Title:</label>
         <input type="text" name="title" id="titleInput" required />
 
         <label for="img">Image:</label>
-        <input type="text" name="image" id="imgInput" required />
+        <input type="file" accept="img/*" name="image" id="imgInput" required />
 
         <label for="description">Description:</label>
         <input type="text" name="description" id="descriptionInput" required />
@@ -46,7 +46,10 @@ document.getElementById("createForm")?.addEventListener("submit", async (e) => {
 
   const title = (document.getElementById("titleInput") as HTMLInputElement)
     .value;
-  const image = (document.getElementById("imgInput") as HTMLInputElement).value;
+
+  const imageInput = document.getElementById("imgInput") as HTMLInputElement;
+  const fileName = imageInput.files?.[0].name;
+  const image = fileName ? `/assets/${fileName}` : "";
 
   const description = (
     document.getElementById("descriptionInput") as HTMLInputElement
@@ -71,6 +74,7 @@ document.getElementById("createForm")?.addEventListener("submit", async (e) => {
 
   if (respone.ok) {
     location.href = "/auctions";
+    console.log(image);
   } else {
     errorMessage.innerHTML = data.message;
   }
