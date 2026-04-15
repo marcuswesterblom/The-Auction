@@ -14,28 +14,44 @@ export const getAuctionById = async (id: string) => {
 };
 
 // POST - Create an auction
-export const createAuction = async (data: Object) => {
-  return await Auction.create(data);
+export const createAuction = async (data: any, userId: string) => {
+  const { title, image, description, startingPrice, endTime } = data;
+  // validation for if the fields exist
+
+  if (!title || !image || !description || !startingPrice || !endTime) {
+    throw new Error("Please fill in all required fields");
+  }
+
+  const auction = await Auction.create({
+    title,
+    image,
+    description,
+    startingPrice,
+    currentPrice: startingPrice,
+    seller: userId,
+    endTime,
+  });
+
+  return auction;
 };
 
 // DELETE - Remove auction when finished
 export const deleteAuction = async (id: string, userId: string) => {
-    const auction = await Auction.findById(id);
+  const auction = await Auction.findById(id);
 
-    if (!auction) {
-      throw new Error("Auction not found");
-    }
+  if (!auction) {
+    throw new Error("Auction not found");
+  }
 
-    if (auction.seller.toString() !== userId) {
-      throw new Error("Unauthorized");
-    }
+  if (auction.seller.toString() !== userId) {
+    throw new Error("Unauthorized");
+  }
 
-    if (auction.isActive) {
-      throw new Error("Cannot delete an active auction");
-    }
+  if (auction.isActive) {
+    throw new Error("Cannot delete an active auction");
+  }
 
-    await Auction.findByIdAndDelete(id);
+  await Auction.findByIdAndDelete(id);
 
-    return { message: "Auction deleted successfully" };
-
-  };
+  return { message: "Auction deleted successfully" };
+};

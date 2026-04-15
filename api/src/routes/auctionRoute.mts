@@ -48,29 +48,15 @@ auctionRouter.get("/:id", auth, async (req, res) => {
 // POST - Create auction
 auctionRouter.post("/", auth, async (req, res) => {
   try {
-    const { title, image, description, startingPrice, endTime } = req.body;
+    const userId = req.user?.id;
 
-    // validation for if the fields exist
-    if (!title || !image || !description || !startingPrice || !endTime) {
-      return res
-        .status(400)
-        .json({ message: "Please fill in all required fields" });
+    if (!userId) {
+      return res.status(401).json({ message: "Not logged in" });
     }
 
-    const currentPrice = startingPrice;
-    const seller = req.user.id;
+    const createdAuction = await createAuction(req.body, userId);
 
-    const createdAuction = createAuction({
-      title,
-      image,
-      description,
-      startingPrice,
-      currentPrice,
-      seller,
-      endTime,
-    });
-
-    res.status(201).json(createdAuction);
+    return res.status(201).json(createdAuction);
   } catch (error) {
     if (error instanceof Error) {
       res.status(400).json({ message: error.message });
@@ -83,14 +69,13 @@ auctionRouter.post("/", auth, async (req, res) => {
 auctionRouter.delete("/:id", async (req, res) => {
   try {
     const userId = req.user?.id;
-    if(!userId) {
+    if (!userId) {
       return res.status(401).json({ message: "Unauthorized" });
     }
 
     await deleteAuction(req.params.id, userId);
 
     return res.status(200).json({ message: "Auction deleted" });
-
   } catch (error) {
     if (error instanceof Error) {
       return res.status(400).json({ message: error.message });
@@ -99,4 +84,3 @@ auctionRouter.delete("/:id", async (req, res) => {
     return res.status(500).json({ message: "Something went wrong" });
   }
 });
-
