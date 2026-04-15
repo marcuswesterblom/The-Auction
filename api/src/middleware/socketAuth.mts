@@ -2,7 +2,7 @@ import { Socket } from "socket.io";
 import jwt from "jsonwebtoken";
 import cookie from "cookie";
 
-
+// Middleware to authenticate Socket.IO connections using JWT from cookies
 export const socketAuthMiddleware = (socket: Socket, next: (err?: Error) => void) => {
 
     const jwtsecret = process.env.JWT_SECRET!;
