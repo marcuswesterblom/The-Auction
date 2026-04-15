@@ -13,10 +13,6 @@ export const auctionRouter = express.Router();
 auctionRouter.get("/", auth, async (_req, res) => {
   try {
     const auctions = await getAuctions(); // get all auctions
-
-    if (!auctions || auctions.length === 0) {
-      return res.status(404).json({ message: "Auctions not found" });
-    }
     return res.status(200).json(auctions);
   } catch (error) {
     if (error instanceof Error) {
@@ -31,10 +27,6 @@ auctionRouter.get("/", auth, async (_req, res) => {
 auctionRouter.get("/:id", auth, async (req, res) => {
   try {
     const auction = await getAuctionById(req.params.id as string);
-
-    if (!auction) {
-      return res.status(404).json({ message: "Auction not found" });
-    }
     res.status(200).json(auction);
   } catch (error) {
     if (error instanceof Error) {

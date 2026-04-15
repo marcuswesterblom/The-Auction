@@ -3,14 +3,24 @@ import { Auction } from "../models/Auction.mjs";
 
 // GET - Get all auctions
 export const getAuctions = async () => {
+  const auctions = await Auction.find();
+
+  if (!auctions || auctions.length === 0) {
+    throw new Error("Auctions not found");
+  }
   // find all auctions
-  return await Auction.find();
+  return auctions;
 };
 
 // GET - Get one auction
 export const getAuctionById = async (id: string) => {
+  const auction = await Auction.findById(id);
+
+  if (!auction) {
+    throw new Error("Auction not found");
+  }
   // find auction with correct id
-  return await Auction.findById(id);
+  return auction;
 };
 
 // POST - Create an auction
