@@ -4,6 +4,7 @@
   --color-muted-green: #386e2d;
   --color-green-opacity: rgba(79, 245, 45, 0.15);
   --color-background: #0a0a0a;
+  --color-delete: #ff4d4d;
 
   /* font */
   --fontfamily-mono: monospace;

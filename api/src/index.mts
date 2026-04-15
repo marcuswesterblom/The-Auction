@@ -8,7 +8,7 @@ import { connectDB } from "./db.mjs";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
 import { setupAuctionSocket } from "./sockets/auctionSocket.mjs";
-import { socketAuthMiddleware } from "./sockets/socketAuth.mjs";
+ import { socketAuthMiddleware } from "./middleware/socketAuth.mjs";
 import { profileRouter } from "./routes/profileRoute.js";
 import { auctionRouter } from "./routes/auctionRoute.mjs";
 

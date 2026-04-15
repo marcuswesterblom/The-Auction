@@ -41,7 +41,8 @@ socket.on("auctionData", (auction) => {
     document.querySelector(".text-container")!.textContent = auction.description;
 
     auction.bids.forEach((bid: Bid) => {
-        renderBid(bid.bidder.username, bid.amount, bid.time);
+        const username = bid.bidder?.username ?? "Unknown bidder";
+        renderBid(username, bid.amount, bid.time);
     });
     
 });
@@ -79,3 +80,32 @@ placeBidBtn?.addEventListener("click", () => {
     });
     bidAmountInput.value = "";
 }); 
+
+const deleteBtn = document.querySelector(".delete-btn") as HTMLButtonElement;
+
+deleteBtn?.addEventListener("click", async () => {
+    if (!auctionId) return;
+
+    const confirmDelete = confirm("Are you sure you want to delete this auction? This action cannot be undone.");
+    if (!confirmDelete) return;
+
+    try {
+        const res = await fetch(`http://localhost:3000/auctions/${auctionId}`, {
+            method: "DELETE",
+            credentials: "include",
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+            alert(data.message || "Failed to delete auction");
+            return;
+        }
+
+        alert("Auction deleted successfully");
+        window.location.href = "/auctions.html";
+
+    } catch (error) {
+        console.error("Error deleting auction:", error);
+        alert("An error occurred while deleting the auction");
+    }
+});
