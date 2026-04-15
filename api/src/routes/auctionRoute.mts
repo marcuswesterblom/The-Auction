@@ -80,5 +80,23 @@ auctionRouter.post("/", auth, async (req, res) => {
   }
 });
 // DELETE - Delete auction
-//Maybe remove this completely if user shouldn't be able to delete auction
-auctionRouter.delete("/:id", deleteAuction);
+auctionRouter.delete("/:id", async (req, res) => {
+  try {
+    const userId = req.user?.id;
+    if(!userId) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+
+    await deleteAuction(req.params.id, userId);
+
+    return res.status(200).json({ message: "Auction deleted" });
+
+  } catch (error) {
+    if (error instanceof Error) {
+      return res.status(400).json({ message: error.message });
+    }
+
+    return res.status(500).json({ message: "Something went wrong" });
+  }
+});
+
