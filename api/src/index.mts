@@ -42,7 +42,7 @@ app.use(cookieparser());
 app.use("/login", loginRouter);
 app.use("/logout", auth, logoutRouter);
 app.use("/register", registerRouter);
-app.use("/profile", profileRouter);
+app.use("/profile", auth, profileRouter);
 app.use("/auctions", auctionRouter);
 
 io.use(socketAuthMiddleware);
