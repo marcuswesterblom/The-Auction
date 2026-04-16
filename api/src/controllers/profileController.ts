@@ -3,15 +3,6 @@ import { User } from "../models/User.mjs";
 import jwt from "jsonwebtoken";
 import type { UserDTO } from "../models/UserDTO.mjs";
 
-export const getProfile = async (req: Request, res: Response) => {
-  try {
-    if (!req.user) {
-      return res.status(401).json({ message: "Access denied." });
-    }
-
-    res.status(200).json({ username: req.user.username });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Internal error" });
-  }
+export const getProfile = async (id: string) => {
+  return await User.findById(id);
 };
