@@ -24,6 +24,7 @@ try {
 
   logOut?.addEventListener("click", async () => {
     await logOutUser();
+    location.href = "/login";
   });
 } catch (error) {
   console.log("Logged out");
