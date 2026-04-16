@@ -1,6 +1,6 @@
 import { renderLoginForm } from "../pages/login";
 import { renderProfilePage } from "../pages/profile";
-import { getUserprofile } from "../services/getProfile";
+import { getUserprofile } from "../services/getProfileService";
 
 export const startPage = async () => {
   try {

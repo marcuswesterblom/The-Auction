@@ -1,4 +1,4 @@
-import { getUserprofile } from "../services/getProfile";
+import { getUserprofile } from "../services/getProfileService";
 
 export const renderProfilePage = async () => {
   const app = document.getElementById("app");

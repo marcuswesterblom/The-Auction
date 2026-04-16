@@ -4,10 +4,12 @@ import "../css/auctions.css";
 
 import { fetchAuctions } from "../services/auctionService";
 import { renderAuctions, sortAuctions } from "../utils/auctionsUtils";
+import { logOutUser } from "../services/logOutService";
 
 try {
   const auctions = await fetchAuctions();
   const sortSelect = document.getElementById("sort-by") as HTMLSelectElement;
+  const logOut = document.getElementById("logOut");
 
   //make sure auctions render out according to value in select
   const sortedInitial = sortAuctions(sortSelect.value, auctions);
@@ -18,6 +20,11 @@ try {
 
     const sorted = sortAuctions(value, auctions);
     renderAuctions(sorted);
+  });
+
+  logOut?.addEventListener("click", async () => {
+    await logOutUser();
+    location.href = "/login";
   });
 } catch (error) {
   console.log("Logged out");

@@ -8,9 +8,13 @@ import { connectDB } from "./db.mjs";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
 import { setupAuctionSocket } from "./sockets/auctionSocket.mjs";
- import { socketAuthMiddleware } from "./middleware/socketAuth.mjs";
+import { socketAuthMiddleware } from "./middleware/socketAuth.mjs";
 import { profileRouter } from "./routes/profileRoute.js";
 import { auctionRouter } from "./routes/auctionRoute.mjs";
+import { socketAuthMiddleware } from "./sockets/socketAuth.mjs";
+import { profileRouter } from "./routes/profileRoute.js";
+import { logoutRouter } from "./routes/logoutRoute.mjs";
+import { auth } from "./middleware/auth.js";
 
 dotenv.config();
 
@@ -38,8 +42,9 @@ app.use(json());
 app.use(cookieparser());
 
 app.use("/login", loginRouter);
+app.use("/logout", auth, logoutRouter);
 app.use("/register", registerRouter);
-app.use("/profile", profileRouter);
+app.use("/profile", auth, profileRouter);
 app.use("/auctions", auctionRouter);
 
 io.use(socketAuthMiddleware);

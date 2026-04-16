@@ -1,33 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Auctions</title>
-</head>
+  </head>
 
-<body>
+  <body>
     <div id="app">
-        <a href="/profile" class="back-to-profile">Back</a>
-        <header class="auctions-header">
-            <h1 id="page-title">Auctions</h1>
-            <a href="/auction-form" class="create-auction-link">Create auction</a>
-
-        </header>
-        <div class="sort">
-            <select name="sort-by" id="sort-by">
-                <option value="createdAtDesc" selected>Created (newest first)</option>
-                <option value="createdAtAsc">Created (oldest first)</option>
-                <option value="timeLeftAsc">Least time left</option>
-                <option value="timeLeftDesc">Most time left</option>
-                <option value="priceAsc">Lowest current price</option>
-                <option value="priceDesc">Highest current price</option>
-            </select>
-        </div>
-        <section id="auctions-container"></section>
+      <button id="logOut" class="logout-btn">Log out</button>
+      <a href="/profile" class="back-to-profile">Back</a>
+      <header class="auctions-header">
+        <h1 id="page-title">Auctions</h1>
+        <a href="/auction-form" class="create-auction-link">Create auction</a>
+      </header>
+      <div class="sort">
+        <select name="sort-by" id="sort-by">
+          <option value="createdAtDesc" selected>Created (newest first)</option>
+          <option value="createdAtAsc">Created (oldest first)</option>
+          <option value="timeLeftAsc">Least time left</option>
+          <option value="timeLeftDesc">Most time left</option>
+          <option value="priceAsc">Lowest current price</option>
+          <option value="priceDesc">Highest current price</option>
+        </select>
+      </div>
+      <section id="auctions-container"></section>
     </div>
     <script type="module" src="./src/pages/auctions.ts"></script>
-</body>
-
+  </body>
 </html>
