@@ -51,12 +51,12 @@ export const deleteAuction = async (id: string, userId: string) => {
   if (!auction) {
     throw new Error("Auction not found");
   }
-
+  
   if (auction.seller.toString() !== userId) {
     throw new Error("Unauthorized");
   }
 
-  if (auction.isActive) {
+  if (new Date() < auction.endTime) {
     throw new Error("Cannot delete an active auction");
   }
 

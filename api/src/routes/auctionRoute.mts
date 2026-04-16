@@ -1,4 +1,5 @@
 import express from "express";
+import type { Request, Response } from "express";
 import {
   createAuction,
   deleteAuction,
@@ -58,13 +59,13 @@ auctionRouter.post("/", auth, async (req, res) => {
   }
 });
 // DELETE - Delete auction
-auctionRouter.delete("/:id", async (req, res) => {
+auctionRouter.delete("/:id", auth, async (req: Request<{ id: string }>, res: Response) => {
   try {
     const userId = req.user?.id;
+    
     if (!userId) {
       return res.status(401).json({ message: "Unauthorized" });
     }
-
     await deleteAuction(req.params.id, userId);
 
     return res.status(200).json({ message: "Auction deleted" });
