@@ -1,34 +1,76 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/ejUKB3Wa)
-# Gruppuppgift - En auktion
+# The Auction App
 
-Ni skall skapa en auktion-applikation med hjälp av websockets. En användare skall kunna registrera sig på sidan och sedan kunna skapa en (eller flera) auktion(er). En auktion är en sida som använder sig av websockets för att skicka bud och hålla reda på när auktionen går ut. 
+A real-time auction platform built with **Node.js, Express, Socket.IO and MongoDB**, where users can create auctions, place live bids, and manage listings in real time.
 
-En användare måste vara inloggad för att kunna använda någon del av systemet.
+---
 
-## Api:t
+## Features
 
-Ni skall bygga ett api med hjälp av node.js och express. Denna gång skall ni implementera websocket för att skapa en realtidskommunikation mellan servern och klienten. 
+- User authentication with JWT (cookie-based)
+- Create, view and delete auctions
+- Real-time bidding with Socket.IO
+- Live updates without page refresh
+- Countdown timer for auction expiration
+- Backend validation for bids and permissions
+- Sellers can delete their own ended auctions
 
-Api:t skall ta emot anrop för att skapa en auktion och kunna ta emot bud samt hålla reda på när auktionen är slut och vem som vann.  
+---
 
-En användare skall kunna logga in. Detta betyder att ni behöver lagra användare i databasen så att ni kan slå upp dessa och logga in vid behov. 
+## Tech Stack
 
-Ni behöver även kunna registrera användare. 
+### Backend
+- Node.js
+- Express
+- MongoDB + Mongoose
+- Socket.IO
+- JWT authentication
+- TypeScript
 
-## Klienten
+### Frontend
+- TypeScript
+- Socket.IO client
+- HTML/CSS
 
-Det finns ett projekt för er frontend i denna mall. Ni behöver göra det minsta möjliga i detta projekt för att få er auktions-site att fungera. 
+---
 
-Klienten behöver även ha funktioner för att registrera användare och logga in användare. 
+## Real-time Flow
 
-## Betyg G
+- Users join an auction room via Socket.IO
+- Server sends initial auction data
+- When a bid is placed:
+  - Backend validates the bid
+  - Database is updated
+  - New bid is broadcast to all users in the room instantly
 
-- Ett api med node.js och express
-- Websockets är implementerat
-- Bra kodstruktur för websockets
-- Hantering av rum för websockets
-- En användare kan skapa en auktion
-- En användare kan lägga bud på en auktion (inte sin egen dock)
-- En användare kan se information om pågående auktion genom att gå in på auktions-sidan.
-- Inloggning av användare (cookies)
-- Registering av användare
+---
+
+## Main Features Explained
+
+### Live Bidding
+Socket.IO handles real-time communication so all connected users see bids instantly.
+
+### Authentication
+JWT stored in cookies protects routes and ensures only logged-in users can bid or create auctions.
+
+### Auction Logic
+- Only non-sellers can bid on auctions
+- Bids must be higher than current price
+- Auctions cannot be modified after expiration
+
+---
+
+## What I Learned
+
+- Real-time architecture with Socket.IO
+- Structuring a fullstack TypeScript project
+- Handling authentication securely with JWT cookies
+- Synchronizing database state with live events
+
+---
+
+## Author
+
+Made by 
+Marcus Westerblom
+Ingrid Stanic
+Amanda Walles
